@@ -1,0 +1,18 @@
+{
+  "name": "watchtogether",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/web",
+    "extension"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=apps/web",
+    "build:web": "npm run build --workspace=apps/web",
+    "build:ext": "npm run build --workspace=extension",
+    "build": "npm run build:web && npm run build:ext"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

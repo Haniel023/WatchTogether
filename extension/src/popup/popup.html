@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WatchTogether</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 300px;
+      background: #0f0f13;
+      color: #e2e2f0;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 16px;
+      border-bottom: 1px solid #2a2a3a;
+    }
+    .header h1 { font-size: 15px; font-weight: 600; color: white; }
+    .content { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+    input {
+      width: 100%;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid #2a2a3a;
+      border-radius: 8px;
+      padding: 8px 10px;
+      color: white;
+      font-size: 13px;
+      outline: none;
+    }
+    input:focus { border-color: #6366f1; }
+    input.monospace { font-family: monospace; letter-spacing: 0.15em; text-transform: uppercase; }
+    button {
+      width: 100%;
+      padding: 9px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary { background: #4f46e5; color: white; }
+    .btn-primary:hover { background: #4338ca; }
+    .btn-secondary { background: rgba(255,255,255,0.06); color: #a5b4fc; border: 1px solid rgba(99,102,241,0.3); }
+    .btn-secondary:hover { background: rgba(99,102,241,0.1); }
+    .btn-danger { background: rgba(239,68,68,0.1); color: #f87171; border: 1px solid rgba(239,68,68,0.3); }
+    .btn-danger:hover { background: rgba(239,68,68,0.2); }
+    .divider {
+      text-align: center;
+      color: #4a4a5a;
+      font-size: 11px;
+      position: relative;
+    }
+    .divider::before, .divider::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: 40%;
+      height: 1px;
+      background: #2a2a3a;
+    }
+    .divider::before { left: 0; }
+    .divider::after { right: 0; }
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 10px;
+      background: rgba(99,102,241,0.1);
+      border: 1px solid rgba(99,102,241,0.3);
+      border-radius: 8px;
+      font-size: 12px;
+      color: #a5b4fc;
+    }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: #10b981; flex-shrink: 0; }
+    .error { color: #f87171; font-size: 11px; min-height: 14px; }
+    label { color: #9ca3af; font-size: 11px; margin-bottom: 2px; display: block; }
+    #view-active, #view-form { display: none; }
+    #view-active.visible, #view-form.visible { display: flex; flex-direction: column; gap: 10px; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <span style="font-size:20px">🎬</span>
+    <h1>WatchTogether</h1>
+  </div>
+
+  <div class="content">
+    <!-- Active room view -->
+    <div id="view-active">
+      <div class="status">
+        <div class="dot"></div>
+        <span>Connected to room <strong id="active-room-code"></strong></span>
+      </div>
+      <button class="btn-danger" id="btn-leave">Leave Room</button>
+    </div>
+
+    <!-- Join/Create view -->
+    <div id="view-form">
+      <div>
+        <label>Your display name</label>
+        <input type="text" id="input-name" placeholder="e.g. Alice" maxlength="30">
+      </div>
+
+      <div>
+        <label>Create a new room</label>
+        <button class="btn-primary" id="btn-create">Create Room</button>
+      </div>
+
+      <div class="divider">or join existing</div>
+
+      <div>
+        <label>Room code</label>
+        <input type="text" id="input-code" placeholder="X7K2PQ" maxlength="6" class="monospace">
+      </div>
+
+      <button class="btn-secondary" id="btn-join">Join Room</button>
+      <p class="error" id="error-msg"></p>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
